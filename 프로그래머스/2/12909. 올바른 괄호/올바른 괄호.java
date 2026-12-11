@@ -1,15 +1,18 @@
+import java.util.*;
+
 class Solution {
     boolean solution(String s) {
-        boolean answer = true;
+        Deque<Character> stack = new ArrayDeque<>();
         
-        int count = 0;
         for(char c : s.toCharArray()) {
-            if(c == '(') count++;
-            else count--;
-            
-            if(count < 0) return false;
+            if(c == '(') {
+                stack.push(c);
+            } else {
+                if (stack.isEmpty()) return false;
+                stack.pop();
+            }
         }
-
-        return count == 0;
+        
+        return stack.isEmpty();
     }
 }
